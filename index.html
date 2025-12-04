@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>StudyFlow - Vanilla JS</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="welcome-screen">
+      <div class="card">
+        <div class="icon-circle">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+            <path
+              d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"
+            />
+          </svg>
+        </div>
+        <h1>StudyFlow</h1>
+        <p style="color: var(--text-gray); margin-bottom: 1.5rem">
+          Track your progress and master your subjects.
+        </p>
+        <form id="login-form">
+          <input
+            type="text"
+            id="username-input"
+            placeholder="Enter your name"
+            required
+          />
+          <button type="submit" class="btn-primary">
+            Start Studying
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="M9 18l6-6-6-6" />
+            </svg>
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- 2. MAIN APP (Hidden initially) -->
+    <div id="app-container" class="hidden">
+      <!-- Header -->
+      <header>
+        <div class="container flex justify-between items-center">
+          <div class="flex items-center gap-2">
+            <div
+              style="
+                background: #e0e7ff;
+                padding: 6px;
+                border-radius: 6px;
+                color: var(--primary);
+              "
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                <path
+                  d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"
+                />
+              </svg>
+            </div>
+            <div>
+              <div style="font-weight: 700">StudyFlow</div>
+              <div class="user-badge">
+                <svg
+                  style="width: 12px; height: 12px"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                  <circle cx="12" cy="7" r="4" />
+                </svg>
+                <span id="display-name">Student</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-4">
+            <div id="timer-display" class="timer-badge">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <circle cx="12" cy="12" r="10" />
+                <polyline points="12 6 12 12 16 14" />
+              </svg>
+              <span id="timer-text">00:00</span>
+            </div>
+            <button id="logout-btn" class="logout-btn" title="End Session">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                <polyline points="16 17 21 12 16 7" />
+                <line x1="21" y1="12" x2="9" y2="12" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Navigation -->
+      <nav>
+        <div class="container">
+          <ul class="nav-list">
+            <li class="nav-item active" onclick="switchTab('javascript')">
+              JavaScript
+            </li>
+            <li class="nav-item" onclick="switchTab('html')">HTML</li>
+            <li class="nav-item" onclick="switchTab('css')">CSS</li>
+            <li class="nav-item" onclick="switchTab('Mathematics')">Math</li>
+            <li
+              class="nav-item"
+              onclick="switchTab('summary')"
+              style="
+                margin-left: auto;
+                display: flex;
+                align-items: center;
+                gap: 0.5rem;
+              "
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <line x1="18" y1="20" x2="18" y2="10" />
+                <line x1="12" y1="20" x2="12" y2="4" />
+                <line x1="6" y1="20" x2="6" y2="14" />
+              </svg>
+              Summary
+            </li>
+          </ul>
+        </div>
+      </nav>
+
+      <!-- Main Content Area -->
+      <main class="container">
+        <!-- Study View -->
+        <div id="study-view" class="content-grid">
+          <div class="content-card">
+            <h2
+              id="topic-title"
+              style="margin-bottom: 1rem; font-size: 1.25rem"
+            >
+              Topic Title
+            </h2>
+            <div id="topic-content" style="line-height: 1.6; color: #475569">
+              <!-- Content injected by JS -->
+            </div>
+          </div>
+
+          <div class="content-card notes-card">
+            <h2
+              style="
+                font-size: 1.25rem;
+                color: #854d0e;
+                display: flex;
+                align-items: center;
+                gap: 0.5rem;
+              "
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path d="M12 19l7-7 3 3-7 7-3-3z" />
+                <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z" />
+                <path d="M2 2l7.586 7.586" />
+                <circle cx="11" cy="11" r="2" />
+              </svg>
+              My Notes
+            </h2>
+            <textarea
+              id="notes-area"
+              class="notes-area"
+              placeholder="Type your key takeaways here..."
+            ></textarea>
+            <p
+              style="
+                font-size: 0.75rem;
+                text-align: right;
+                color: #ca8a04;
+                margin-top: 0.5rem;
+              "
+            >
+              Autosaved
+            </p>
+          </div>
+        </div>
+
+        <!-- Summary View (Hidden by default) -->
+        <div id="summary-view" class="hidden">
+          <div class="content-card" style="max-width: 800px; margin: 0 auto">
+            <h2 style="margin-bottom: 1.5rem; font-size: 1.5rem">
+              Session Summary
+            </h2>
+
+            <div class="stats-grid">
+              <div class="stat-box" style="background: #e0e7ff; color: #3730a3">
+                <div class="stat-label">Total Time</div>
+                <div class="stat-value" id="total-time">0m 0s</div>
+              </div>
+              <div class="stat-box" style="background: #ecfdf5; color: #065f46">
+                <div class="stat-label">Subjects</div>
+                <div class="stat-value">3</div>
+              </div>
+              <div class="stat-box" style="background: #fffbeb; color: #92400e">
+                <div class="stat-label">Status</div>
+                <div class="stat-value" style="font-size: 1.5rem">Active</div>
+              </div>
+            </div>
+
+            <h3>Time Breakdown</h3>
+            <div
+              id="breakdown-list"
+              style="
+                margin-top: 1rem;
+                display: flex;
+                flex-direction: column;
+                gap: 1rem;
+              "
+            >
+              <!-- Breakdown bars injected here -->
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
